@@ -12,6 +12,14 @@ PACKAGE_CREATE_TEMPLATE = (
     REPO_ROOT
     / "ckanext/cwbi_theme/templates/package/snippets/cannot_create_package.html"
 )
+USER_READ_BASE_TEMPLATE = (
+    REPO_ROOT / "ckanext/cwbi_theme/templates/user/read_base.html"
+)
+MEMBER_FORM_TEMPLATES = (
+    REPO_ROOT / "ckanext/cwbi_theme/templates/group/member_new.html",
+    REPO_ROOT / "ckanext/cwbi_theme/templates/organization/member_new.html",
+)
+LIVE_COMPOSE = REPO_ROOT / "docker-compose.live.yml"
 PLUGIN = REPO_ROOT / "ckanext/cwbi_theme/plugin.py"
 
 
@@ -20,6 +28,38 @@ class NavigationTests(unittest.TestCase):
         content = HEADER_TEMPLATE.read_text(encoding="utf-8")
         self.assertIn("_('Modules')", content)
         self.assertNotIn("_('Organizations')", content)
+
+    def test_user_organization_tab_uses_modules_route_and_label(self):
+        content = USER_READ_BASE_TEMPLATE.read_text(encoding="utf-8")
+        self.assertIn("'cwbi_theme.user_modules'", content)
+        self.assertIn("or _('Modules')", content)
+        self.assertNotIn("_('Organizations')", content)
+
+        plugin = PLUGIN.read_text(encoding="utf-8")
+        self.assertIn('if endpoint == "user.read_organizations":', plugin)
+        self.assertIn('return "cwbi_theme.user_modules"', plugin)
+        self.assertIn('@blueprint.route("/user/<id>/modules")', plugin)
+        self.assertIn('request.endpoint == "user.read_organizations"', plugin)
+
+    def test_live_compose_redirects_after_login_to_dashboard_datasets(self):
+        content = LIVE_COMPOSE.read_text(encoding="utf-8")
+        self.assertIn(
+            "CKAN__AUTH__ROUTE_AFTER_LOGIN: dashboard.datasets",
+            content,
+        )
+
+    def test_member_autocomplete_url_respects_ckan_deployment_prefix(self):
+        for template in MEMBER_FORM_TEMPLATES:
+            with self.subTest(template=template.name):
+                content = template.read_text(encoding="utf-8")
+                self.assertIn(
+                    "h.url_for('api.user_autocomplete', ver=2)",
+                    content,
+                )
+                self.assertNotIn(
+                    'data-module-source="/api/2/util/user/autocomplete',
+                    content,
+                )
 
     def test_group_navigation_requires_group_creation_access(self):
         content = HEADER_TEMPLATE.read_text(encoding="utf-8")

@@ -62,6 +62,8 @@ def url_for(next_helper, *args, **kwargs):
 def _module_endpoint(endpoint):
     if isinstance(endpoint, str) and endpoint.startswith("organization."):
         return "cwbi_theme_modules." + endpoint.split(".", 1)[1]
+    if endpoint == "user.read_organizations":
+        return "cwbi_theme.user_modules"
     return endpoint
 
 
@@ -120,6 +122,15 @@ blueprint = Blueprint("cwbi_theme", __name__)
 
 @blueprint.before_app_request
 def redirect_organization_routes():
+    if request.endpoint == "user.read_organizations":
+        target = toolkit.url_for(
+            "cwbi_theme.user_modules",
+            id=request.view_args["id"],
+        )
+        if request.query_string:
+            target += "?" + request.query_string.decode("latin-1")
+        return redirect(target, code=308)
+
     script_root = request.script_root.rstrip("/")
     route_path = request.path
     if script_root and route_path.startswith(script_root + "/"):
@@ -161,6 +172,13 @@ def vaultis():
 @blueprint.route("/business-lines")
 def business_lines():
     return _render_landing_page("business-lines")
+
+
+@blueprint.route("/user/<id>/modules")
+def user_modules(id):
+    from ckan.views.user import read_organizations
+
+    return read_organizations(id)
 
 
 class CwbiThemePlugin(plugins.SingletonPlugin):

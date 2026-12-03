@@ -15,6 +15,7 @@ services:
       # Keep site_url pathless; root_path already adds /catalog to route URLs.
       CKAN_SITE_URL: https://dev2.crrel.mil
       CKAN__ROOT_PATH: /catalog/{{LANG}}
+      CKAN__AUTH__ROUTE_AFTER_LOGIN: dashboard.datasets
       CKAN_SQLALCHEMY_URL: postgresql://ckan@db/ckan
       CKAN_SOLR_URL: http://solr:8983/solr/ckan
       CKAN_REDIS_URL: redis://redis:6379/1
