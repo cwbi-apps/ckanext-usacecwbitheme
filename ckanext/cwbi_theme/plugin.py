@@ -43,11 +43,16 @@ def humanize_entity_type(next_helper, entity_type, object_type, purpose):
             "default label": toolkit._("Module"),
             "no label": toolkit._("No Module"),
             "add link": toolkit._("Add Module"),
+            "description placeholder": toolkit._(
+                "Describe this module and the datasets it contains."
+            ),
             "facet label": toolkit._("Modules"),
-            "search placeholder": toolkit._("Search modules..."),
+            "name placeholder": toolkit._("Enter a module name"),
             "no description": toolkit._(
                 "There is no description for this Module"
             ),
+            "save label": toolkit._("Add Module"),
+            "search placeholder": toolkit._("Search modules..."),
         }
         return labels.get(purpose, toolkit._("Modules"))
     return next_helper(entity_type, object_type, purpose)
