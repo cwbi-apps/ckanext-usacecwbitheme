@@ -88,18 +88,16 @@ class LiveCkanTemplateRenderTests(unittest.TestCase):
         self.assertIn('alt="CWBI"', html)
         self.assertRegex(html, r'src="[^"]*CWBI_Logo\.png"')
         for label in (
+            "Data Related Links",
             "CWBI Program",
-            "Communications",
             "Technical Resources",
+            "CWBI Ontology Viewer",
+            "Army Vantage",
             "About CWBI",
             "CWBI Modules",
-            "Cyber Security",
-            "Situation Reports",
-            "Infrastructure Priorities",
-            "Developer Documentation",
+            "Data",
             "Data Load Documentation",
-            "Confluence Program Documentation",
-            "GitHub Enterprise",
+            "Data Repository Connection Requests",
         ):
             self.assertIn(label, html)
         self.assertIn('href="{}"'.format(self.module_path.rstrip("/")), html)
