@@ -38,7 +38,7 @@ LANDING_PAGES = {
 
 @toolkit.chained_helper
 def humanize_entity_type(next_helper, entity_type, object_type, purpose):
-    if entity_type == "organization":
+    if object_type == "organization":
         labels = {
             "default label": toolkit._("Module"),
             "no label": toolkit._("No Module"),
@@ -51,6 +51,7 @@ def humanize_entity_type(next_helper, entity_type, object_type, purpose):
             "no description": toolkit._(
                 "There is no description for this Module"
             ),
+            "create label": toolkit._("Add Module"),
             "save label": toolkit._("Add Module"),
             "search placeholder": toolkit._("Search modules..."),
         }

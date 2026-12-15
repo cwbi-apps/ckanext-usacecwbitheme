@@ -91,11 +91,12 @@ class NavigationTests(unittest.TestCase):
     def test_ckan_dataset_labels_use_module_terminology(self):
         plugin = PLUGIN.read_text(encoding="utf-8")
         self.assertIn("@toolkit.chained_helper", plugin)
-        self.assertIn('if entity_type == "organization":', plugin)
+        self.assertIn('if object_type == "organization":', plugin)
         self.assertIn('"facet label": toolkit._("Modules")', plugin)
         self.assertIn('"default label": toolkit._("Module")', plugin)
         self.assertIn('"no label": toolkit._("No Module")', plugin)
         self.assertIn('"add link": toolkit._("Add Module")', plugin)
+        self.assertIn('"create label": toolkit._("Add Module")', plugin)
         self.assertIn('"no description": toolkit._(', plugin)
         self.assertIn("There is no description for this Module", plugin)
         self.assertIn('"humanize_entity_type": humanize_entity_type', plugin)
