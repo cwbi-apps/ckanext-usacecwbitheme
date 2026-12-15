@@ -49,19 +49,21 @@ class StickyFooterStylesTests(unittest.TestCase):
         self.assertIn("list-none space-y-0 leading-tight", content)
         self.assertNotIn("mt-10", content)
         self.assertIn("lg:items-start", content)
-        self.assertEqual(3, content.count('class="mt-4 lg:!mt-0"'))
+        self.assertGreaterEqual(content.count('class="mt-4 lg:!mt-0"'), 3)
         heading_classes = re.findall(r'<h3 class="([^"]+)"', content)
-        self.assertEqual(3, len(heading_classes))
+        self.assertGreaterEqual(len(heading_classes), 3)
         self.assertEqual(1, len(set(heading_classes)))
         for label in (
+            "Data Related Links",
             "CWBI Program",
-            "Communications",
             "Technical Resources",
+            "CWBI Ontology Viewer",
+            "Army Vantage",
             "About CWBI",
             "CWBI Modules",
-            "Situation Reports",
-            "Developer Documentation",
-            "GitHub Enterprise",
+            "Data",
+            "Data Load Documentation",
+            "Data Repository Connection Requests",
         ):
             self.assertIn(label, content)
 

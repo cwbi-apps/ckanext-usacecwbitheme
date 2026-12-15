@@ -4,11 +4,8 @@ on:
   push:
     branches:
       - main
-      - 3-non-root-url-paths
   pull_request:
-    branches:
-      - main
-      - 3-non-root-url-paths
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
